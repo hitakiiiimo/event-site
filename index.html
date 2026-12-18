@@ -3,18 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#E6DDD6">
+    <meta name="theme-color" content="#3A241D">
 
     <title>喫茶室ひたき - 作品一覧</title>
 
     <style>
         :root {
-            --accent: #8C3F37;
-            --background: #E6DDD6;
-            --text: #3A241E;
-            --sub-text: #6E5B54;
-            --line: #CBB9AE;
-            --white: #F7F2ED;
+            --accent: #9A7448;        /* 燻し真鍮・アンティークゴールド */
+            --accent-deep: #6E332B;   /* ステンドグラスの深紅 */
+            --background: #EAE0D2;    /* 少し燻んだ生成り・古紙 */
+            --card-bg: #F4ECE1;       /* メニューカード紙面 */
+            --text: #2B1A15;          /* 墨に近い焦げ茶 */
+            --sub-text: #5E4A42;      /* 煙草の灰・セピア */
+            --line: #C9B7A3;          /* 控えめな仕切り線 */
         }
 
         * {
@@ -28,16 +29,16 @@
 
         body {
             font-family:
+                "Yu Mincho",
+                "Hiragino Mincho ProN",
                 "Helvetica Neue",
                 Arial,
-                "Hiragino Kaku Gothic ProN",
-                "Yu Gothic",
                 sans-serif;
             background-color: var(--background);
             color: var(--text);
             margin: 0;
             padding: 45px 20px;
-            line-height: 1.7;
+            line-height: 1.75;
         }
 
         .container {
@@ -53,34 +54,30 @@
         }
 
         .welcome {
-            font-family:
-                "Yu Mincho",
-                "Hiragino Mincho ProN",
-                serif;
-            font-size: 18px;
+            font-size: 17px;
             font-weight: normal;
-            letter-spacing: 0.18em;
-            color: var(--accent);
-            margin: 0 0 24px;
+            letter-spacing: 0.2em;
+            color: var(--accent-deep);
+            margin: 0 0 22px;
         }
 
         .header-image {
             width: 100%;
             max-width: 760px;
-            height: 360px;
+            height: 340px;
             object-fit: cover;
-            object-position: center 45%;
+            object-position: center;
             display: block;
-            margin: 0 auto 30px;
-            border-radius: 4px;
-            border: 1px solid rgba(58, 36, 30, 0.22);
-            background-color: #2B1A17;
+            margin: 0 auto 28px;
+            border-radius: 6px;
+            border: 1px solid rgba(43, 26, 21, 0.22);
+            box-shadow: 0 10px 26px rgba(43, 26, 21, 0.14);
         }
 
         .header-text {
             font-size: 12px;
             color: var(--sub-text);
-            line-height: 2;
+            line-height: 2.05;
             margin: 0;
         }
 
@@ -93,7 +90,7 @@
         .sns-caption {
             font-size: 11px;
             color: var(--sub-text);
-            letter-spacing: 0.12em;
+            letter-spacing: 0.14em;
             margin-bottom: 12px;
         }
 
@@ -105,23 +102,22 @@
 
         .sns-btn {
             display: inline-block;
-            color: var(--accent);
+            color: var(--accent-deep);
             background: transparent;
             border: none;
             border-bottom: 1px solid var(--accent);
-            border-radius: 0;
             padding: 5px 3px;
             font-size: 12px;
             font-weight: bold;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.1em;
             text-decoration: none;
-            transition: all 0.2s;
+            transition: color 0.2s, border-color 0.2s, opacity 0.2s;
         }
 
         .sns-btn:hover {
             color: var(--text);
             border-color: var(--text);
-            opacity: 0.75;
+            opacity: 0.8;
         }
 
         /* SECTION TITLE */
@@ -134,8 +130,8 @@
             font-size: 13px;
             font-weight: normal;
             letter-spacing: 0.22em;
-            color: var(--accent);
-            margin: 55px 0 25px;
+            color: var(--accent-deep);
+            margin: 54px 0 24px;
         }
 
         .section-title::before,
@@ -144,14 +140,15 @@
             flex: 1;
             height: 1px;
             background: var(--accent);
-            opacity: 0.4;
+            opacity: 0.55;
         }
 
         .section-note {
             text-align: center;
             font-size: 11px;
             color: var(--sub-text);
-            margin: -15px 0 22px;
+            margin: -14px 0 22px;
+            letter-spacing: 0.08em;
         }
 
         /* WORKS GRID */
@@ -168,17 +165,18 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            background: var(--white);
+            background: var(--card-bg);
             border: 1px solid var(--line);
-            border-radius: 4px;
+            border-radius: 6px;
             color: inherit;
             text-decoration: none;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
         }
 
         .card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 6px 18px rgba(58, 36, 30, 0.12);
+            border-color: var(--accent);
+            box-shadow: 0 8px 20px rgba(43, 26, 21, 0.12);
         }
 
         .card-img {
@@ -187,7 +185,7 @@
             object-fit: cover;
             display: block;
             border-bottom: 1px solid var(--line);
-            background-color: #D8CCC3;
+            background: #3A241D;
         }
 
         .card-content {
@@ -197,16 +195,24 @@
             flex-grow: 1;
         }
 
-        .card-title {
-            font-weight: 700;
+        .card-tag {
+            font-size: 10px;
+            letter-spacing: 0.12em;
             color: var(--accent);
             margin-bottom: 6px;
+        }
+
+        .card-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent-deep);
+            margin-bottom: 8px;
         }
 
         .card-desc {
             font-size: 11px;
             color: var(--sub-text);
-            line-height: 1.7;
+            line-height: 1.75;
             margin-bottom: 12px;
             flex-grow: 1;
         }
@@ -214,8 +220,8 @@
         .card-link {
             font-family: Georgia, serif;
             font-size: 11px;
-            letter-spacing: 0.1em;
-            color: var(--accent);
+            letter-spacing: 0.12em;
+            color: var(--accent-deep);
             text-align: right;
             margin-top: auto;
             font-weight: bold;
@@ -230,7 +236,7 @@
             text-align: center;
             font-family: Georgia, serif;
             font-size: 10px;
-            letter-spacing: 0.2em;
+            letter-spacing: 0.24em;
             color: var(--sub-text);
         }
 
@@ -251,11 +257,11 @@
             }
 
             .header-image {
-                height: 250px;
+                height: 230px;
             }
 
             .section-title {
-                margin-top: 45px;
+                margin-top: 44px;
             }
 
             .grid {
@@ -291,6 +297,7 @@
 
         <h2 class="welcome">喫茶室ひたきへようこそ</h2>
 
+        <!-- 左右の赤帯を外すか、暗めブラウンで馴染ませた画像を推奨 -->
         <img
             src="images/kissashitsu-hitaki.jpg"
             alt="喫茶室ひたき"
@@ -300,9 +307,8 @@
         <p class="header-text">
             この度はお越しいただきありがとうございます。<br>
             こちらでは煉獄杏寿郎夢小説を中心に展示しております。<br>
-            新作2作のほか、過去作品から2作をピックアップしています。<br>
-            感想などいただけましたら大変嬉しいです。<br>
-            どうぞごゆっくりお楽しみくださいませ。
+            新作1話・連載中1話・既存短編4話をご用意しました。<br>
+            ご感想などいただけましたら大変嬉しいです。
         </p>
 
         <div class="sns-area">
@@ -336,95 +342,62 @@
 
     </header>
 
-
-    <!-- NEW WORKS -->
+    <!-- NEW & SERIAL -->
 
     <section>
 
-        <h2 class="section-title">NEW WORKS</h2>
+        <h2 class="section-title">FEATURED</h2>
 
         <p class="section-note">
-            本日のおすすめ（新作）
+            新作・連載中
         </p>
 
         <div class="grid">
 
+            <!-- 新作1話（スクショで確認できたタイトルを仮入れ・URLとキャプション要確認） -->
             <a
-                href="https://www.pixiv.net/novel/show.php?id=29684788"
+                href="URL_TO_NEW_WORK"
                 class="card"
                 target="_blank"
                 rel="noopener noreferrer"
             >
-
-                <img
-                    src="images/meiyuu.jpg"
-                    alt="盟友との約束には一つ抜け道がある"
-                    class="card-img"
-                >
-
+                <img src="images/new-work.jpg" alt="ただの隠なのに、炎柱の秘密を知ったせいで嫁入りするらしいですか？！" class="card-img">
                 <div class="card-content">
-
-                    <div class="card-title">
-                        盟友との約束には一つ抜け道がある
-                    </div>
-
-                    <div class="card-desc">
-                        失恋の翌日。同期の煉獄くんとご飯に行って、その後――？盟友とのお泊りと、曖昧な記憶の大人のじれキュンラブコメ。
-                    </div>
-
-                    <div class="card-link">
-                        READ MORE →
-                    </div>
-
+                    <div class="card-tag">新作</div>
+                    <div class="card-title">ただの隠なのに、炎柱の秘密を知ったせいで嫁入りするらしいですか？！</div>
+                    <div class="card-desc">※ここに新作のキャプションを入れてください。</div>
+                    <div class="card-link">READ MORE →</div>
                 </div>
-
             </a>
 
-
+            <!-- 連載中1話 -->
             <a
-                href="https://www.pixiv.net/novel/show.php?id=29684844"
+                href="URL_TO_SERIAL_WORK"
                 class="card"
                 target="_blank"
                 rel="noopener noreferrer"
             >
-
-                <img
-                    src="images/tondemo.jpg"
-                    alt="どうやらとんでもない男を捕まえてしまったようです"
-                    class="card-img"
-                >
-
+                <img src="images/serial-work.jpg" alt="連載中作品タイトル" class="card-img">
                 <div class="card-content">
-
-                    <div class="card-title">
-                        どうやらとんでもない男を捕まえてしまったようです
-                    </div>
-
-                    <div class="card-desc">
-                        推してた配送のお兄さんにラグジュアリーホテルに連れ込まれてスケスケお風呂で甘やかされた話。Q3で読めるハッピー☆エロコメです
-                    </div>
-
-                    <div class="card-link">
-                        READ MORE →
-                    </div>
-
+                    <div class="card-tag">連載中</div>
+                    <div class="card-title">※連載中作品のタイトルを入力</div>
+                    <div class="card-desc">※ここに連載中作品のキャプションを入力してください。</div>
+                    <div class="card-link">READ MORE →</div>
                 </div>
-
             </a>
 
         </div>
 
     </section>
 
-
-    <!-- EXISTING WORKS -->
+    <!-- EXISTING WORKS (4短編) -->
 
     <section>
 
         <h2 class="section-title">WORKS</h2>
 
         <p class="section-note">
-            お品書き（過去作品より）
+            既存短編（4作品）
         </p>
 
         <div class="grid">
@@ -435,31 +408,14 @@
                 target="_blank"
                 rel="noopener noreferrer"
             >
-
-                <img
-                    src="images/aijin.jpg"
-                    alt="炎柱の愛人（偽）"
-                    class="card-img"
-                >
-
+                <img src="images/aijin.jpg" alt="炎柱の愛人（偽）になったら車内でもバルコニーでも容赦なく飼い慣らされた話" class="card-img">
                 <div class="card-content">
-
-                    <div class="card-title">
-                        炎柱の愛人（偽）になったら車内でもバルコニーでも容赦なく飼い慣らされた話
-                    </div>
-
-                    <div class="card-desc">
-                        潜入調査として、成り金男に扮した炎柱と、その愛人となり富豪の私邸へ。背徳たっぷりR18です。
-                    </div>
-
-                    <div class="card-link">
-                        READ MORE →
-                    </div>
-
+                    <div class="card-tag">短編</div>
+                    <div class="card-title">炎柱の愛人（偽）になったら車内でもバルコニーでも容赦なく飼い慣らされた話</div>
+                    <div class="card-desc">潜入調査として、成り金男に扮した炎柱と、その愛人となり富豪の私邸へ。</div>
+                    <div class="card-link">READ MORE →</div>
                 </div>
-
             </a>
-
 
             <a
                 href="https://www.pixiv.net/novel/show.php?id=28568811"
@@ -467,35 +423,48 @@
                 target="_blank"
                 rel="noopener noreferrer"
             >
-
-                <img
-                    src="images/kisei.jpg"
-                    alt="無自覚な幼馴染をお嫁さんにして溺愛したい千寿郎くんの既成事実の作り方"
-                    class="card-img"
-                >
-
+                <img src="images/kisei.jpg" alt="無自覚な幼馴染をお嫁さんにして溺愛したい千寿郎くんの既成事実の作り方" class="card-img">
                 <div class="card-content">
-
-                    <div class="card-title">
-                        無自覚な幼馴染をお嫁さんにして溺愛したい千寿郎くんの既成事実の作り方
-                    </div>
-
-                    <div class="card-desc">
-                        可愛い幼馴染だと思ってた千くんに、愛されすぎて外堀を埋められちゃう話です。
-                    </div>
-
-                    <div class="card-link">
-                        READ MORE →
-                    </div>
-
+                    <div class="card-tag">短編</div>
+                    <div class="card-title">無自覚な幼馴染をお嫁さんにして溺愛したい千寿郎くんの既成事実の作り方</div>
+                    <div class="card-desc">可愛い幼馴染だと思ってた千くんに、愛されすぎて外堀を埋められちゃう話です。</div>
+                    <div class="card-link">READ MORE →</div>
                 </div>
+            </a>
 
+            <a
+                href="URL_TO_SHORT_3"
+                class="card"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <img src="images/short-3.jpg" alt="既存短編3" class="card-img">
+                <div class="card-content">
+                    <div class="card-tag">短編</div>
+                    <div class="card-title">※既存短編3のタイトルを入力</div>
+                    <div class="card-desc">※ここに既存短編3のキャプションを入力してください。</div>
+                    <div class="card-link">READ MORE →</div>
+                </div>
+            </a>
+
+            <a
+                href="URL_TO_SHORT_4"
+                class="card"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <img src="images/short-4.jpg" alt="既存短編4" class="card-img">
+                <div class="card-content">
+                    <div class="card-tag">短編</div>
+                    <div class="card-title">※既存短編4のタイトルを入力</div>
+                    <div class="card-desc">※ここに既存短編4のキャプションを入力してください。</div>
+                    <div class="card-link">READ MORE →</div>
+                </div>
             </a>
 
         </div>
 
     </section>
-
 
     <!-- FOOTER -->
 
